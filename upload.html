@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Matrimony - Upload Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the payment confirmation section within upload.html */
+        
+        .profile-preview-section {
+            display: none;
+            /* Hidden by default, shown after form submission */
+            text-align: center;
+        }
+        
+        .profile-preview-details {
+            text-align: left;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .profile-preview-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+        
+        .profile-preview-details p {
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: #444;
+        }
+        
+        .profile-preview-details p strong {
+            color: var(--dark-gray);
+        }
+        
+        .preview-photo-gallery {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            /* Slightly larger for better preview */
+            height: 300px;
+            /* Fixed height for preview */
+            margin: 30px auto;
+            border: 2px solid var(--primary-color);
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-photo-gallery img {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+            object-fit: contain;
+            transition: opacity 0.5s ease;
+        }
+        
+        .preview-photo-gallery img.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .preview-nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 22px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+            z-index: 10;
+        }
+        
+        .preview-nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .preview-nav-button.left {
+            left: 15px;
+        }
+        
+        .preview-nav-button.right {
+            right: 15px;
+        }
+        
+        .preview-photo-count {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .payment-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        
+        .payment-info p {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .btn-pay {
+            background-color: #4CAF50;
+            /* Green for payment */
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-pay:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="heart-animation"></div>
+            <p>Loading profile upload...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="logo-text">Vivaha</span>Bond</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for Upload Profile -->
+    <main class="main-content">
+        <div class="hero-container">
+            <div class="action-box fade-in">
+                <h2 id="currentSectionTitle">Upload Your Profile</h2>
+                <p id="currentSectionSubtitle">Share your details to find your perfect match.</p>
+
+                <!-- Profile Upload Form Section -->
+                <form id="profileUploadForm" class="upload-form">
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="18" max="99" placeholder="Your age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="height" name="height" step="0.01" placeholder="e.g., 170" required>
+                            <select id="heightUnit" name="heightUnit" style="width: auto;">
+                                <option value="cm">cm</option>
+                                <option value="meter">meter</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (in kg):</label>
+                        <input type="number" id="weight" name="weight" step="0.1" placeholder="e.g., 65.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education:</label>
+                        <input type="text" id="education" name="education" placeholder="e.g., B.Tech in Computer Science" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occupation">Occupation:</label>
+                        <input type="text" id="occupation" name="occupation" placeholder="e.g., Software Engineer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="career">Career:</label>
+                        <input type="text" id="career" name="career" placeholder="e.g., IT Professional" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="male" required> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                            <label><input type="radio" name="gender" value="other"> Other</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="e.g., 9876543210 (10 digits)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter your address (at least 2 words)" required></textarea>
+                    </div>
+
+                    <div class="photo-upload-section">
+                        <label for="profilePhotos">Upload Profile Photos (Max 4)</label>
+                        <input type="file" id="profilePhotos" name="profilePhotos" accept="image/*" multiple>
+                        <button type="button" class="btn btn-view" onclick="document.getElementById('profilePhotos').click()">Choose Photos</button>
+
+                        <div class="photo-preview-container">
+                            <img id="currentPhotoPreview" src="" alt="Profile Photo Preview" style="display: none;">
+                            <div id="noPhotoMessage" style="color: #888;">No photos selected</div>
+                            <button type="button" class="photo-nav-button left" id="prevPhoto" style="display: none;"><i class="fas fa-chevron-left"></i></button>
+                            <button type="button" class="photo-nav-button right" id="nextPhoto" style="display: none;"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="photo-count" id="photoCount">0/4 photos selected</div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-upload pulse-hover">Submit Profile</button>
+                    </div>
+                </form>
+
+                <!-- Profile Preview and Payment Section (Initially Hidden) -->
+                <div id="profilePreviewAndPayment" class="profile-preview-section">
+                    <div class="preview-photo-gallery">
+                        <img id="previewCurrentPhoto" src="" alt="Profile Photo Preview" style="display: none;">
+                        <div id="previewNoPhotoMessage" style="color: #888; font-size: 18px;">No photos to display</div>
+                        <button type="button" class="preview-nav-button left" id="previewPrevPhoto" style="display: none;"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" class="preview-nav-button right" id="previewNextPhoto" style="display: none;"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="preview-photo-count" id="previewPhotoCount">0/0 photos</div>
+
+                    <div class="profile-preview-details" id="profileDetails">
+                        <!-- Details will be inserted here by JS -->
+                    </div>
+
+                    <div class="payment-info">
+                        <p>Pay ₹99 for your profile upload and activation!</p>
+                        <button id="payButton" class="btn btn-pay pulse-hover">Pay ₹99</button>
+                    </div>
+                </div>
+
+                <p class="terms-text" style="margin-top: 30px;">By clicking, you agree to our <a href="terms.html" class="terms-link">Terms</a> and <a href="privacy.html" class="terms-link">Privacy Policy</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="logo-text">Vivaha</span>Bond</h3>
+                    <p>Connecting hearts since 2023</p>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul class="social-links">
+                        <li><a href="mailto:contact@communitymatrimony.com" class="social-link"><i class="fas fa-envelope"></i> contact@communitymatrimony.com</a></li>
+                        <li><a href="https://instagram.com" class="social-link"><i class="fab fa-instagram"></i> @community_matrimony</a></li>
+                        <li><a href="https://facebook.com" class="social-link"><i class="fab fa-facebook"></i> Community Matrimony</a></li>
+                        <li><a href="https://twitter.com" class="social-link"><i class="fab fa-twitter"></i> @comm_matrimony</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Community Matrimony. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Store uploaded photos as base64 strings
+        let uploadedPhotos = [];
+        let currentPhotoIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileUploadForm = document.getElementById('profileUploadForm');
+            const profilePhotosInput = document.getElementById('profilePhotos');
+            const currentPhotoPreview = document.getElementById('currentPhotoPreview');
+            const noPhotoMessage = document.getElementById('noPhotoMessage');
+            const prevPhotoButton = document.getElementById('prevPhoto');
+            const nextPhotoButton = document.getElementById('nextPhoto');
+            const photoCountDisplay = document.getElementById('photoCount');
+            const addressInput = document.getElementById('address');
+            const phoneInput = document.getElementById('phone');
+
+            const profilePreviewAndPaymentSection = document.getElementById('profilePreviewAndPayment');
+            const profileDetailsDiv = document.getElementById('profileDetails');
+            const previewCurrentPhoto = document.getElementById('previewCurrentPhoto');
+            const previewNoPhotoMessage = document.getElementById('previewNoPhotoMessage');
+            const previewPrevPhoto = document.getElementById('previewPrevPhoto');
+            const previewNextPhoto = document.getElementById('previewNextPhoto');
+            const previewPhotoCount = document.getElementById('previewPhotoCount');
+            const payButton = document.getElementById('payButton');
+            const currentSectionTitle = document.getElementById('currentSectionTitle');
+            const currentSectionSubtitle = document.getElementById('currentSectionSubtitle');
+
+
+            // --- Photo Upload and Preview Logic (for initial form) ---
+            profilePhotosInput.addEventListener('change', function(event) {
+                uploadedPhotos = []; // Clear previous photos
+                currentPhotoIndex = 0; // Reset index
+
+                const files = event.target.files;
+                if (files.length > 4) {
+                    showMessageBox('Too Many Photos', 'You can upload a maximum of 4 photos.');
+                    profilePhotosInput.value = ''; // Clear selected files
+                    updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex); // Clear preview
+                    return;
+                }
+
+                if (files.length === 0) {
+                    updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex); // Clear preview if no files selected
+                    return;
+                }
+
+                // Read each file and store as base64
+                let filesProcessed = 0;
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            uploadedPhotos.push(e.target.result);
+                            filesProcessed++;
+                            if (filesProcessed === files.length) {
+                                updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex);
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        showMessageBox('Invalid File Type', 'Please upload only image files.');
+                        filesProcessed++; // Still count as processed to avoid hanging
+                        if (filesProcessed === files.length) {
+                            updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex);
+                        }
+                    }
+                }
+            });
+
+            // Generic photo preview update function
+            function updatePhotoPreview(imgElement, noMsgElement, prevBtn, nextBtn, countDisplay, photosArray, currentIndex) {
+                if (photosArray.length > 0) {
+                    noMsgElement.style.display = 'none';
+                    imgElement.src = photosArray[currentIndex];
+                    imgElement.style.display = 'block';
+                    prevBtn.style.display = photosArray.length > 1 ? 'block' : 'none';
+                    nextBtn.style.display = photosArray.length > 1 ? 'block' : 'none';
+                } else {
+                    noMsgElement.style.display = 'block';
+                    imgElement.style.display = 'none';
+                    imgElement.src = '';
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+                countDisplay.textContent = `${photosArray.length > 0 ? currentIndex + 1 : 0}/${photosArray.length} photos selected`;
+            }
+
+            prevPhotoButton.addEventListener('click', function() {
+                currentPhotoIndex = (currentPhotoIndex - 1 + uploadedPhotos.length) % uploadedPhotos.length;
+                updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex);
+            });
+
+            nextPhotoButton.addEventListener('click', function() {
+                currentPhotoIndex = (currentPhotoIndex + 1) % uploadedPhotos.length;
+                updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex);
+            });
+
+            // Initial call to set up the preview area for the form
+            updatePhotoPreview(currentPhotoPreview, noPhotoMessage, prevPhotoButton, nextPhotoButton, photoCountDisplay, uploadedPhotos, currentPhotoIndex);
+
+            // --- Form Submission and Validation Logic ---
+            profileUploadForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission
+
+                // Basic client-side validation
+                const name = document.getElementById('name').value.trim();
+                const age = document.getElementById('age').value;
+                const height = document.getElementById('height').value;
+                const weight = document.getElementById('weight').value;
+                const education = document.getElementById('education').value.trim();
+                const occupation = document.getElementById('occupation').value.trim();
+                const career = document.getElementById('career').value.trim();
+                const gender = document.querySelector('input[name="gender"]:checked');
+                const phone = document.getElementById('phone').value.trim(); // Corrected to use phoneInput
+                const address = document.getElementById('address').value.trim(); // Corrected to use addressInput
+
+
+                if (!name || !age || !height || !weight || !education || !occupation || !career || !gender || !phone || !address) {
+                    showMessageBox('Missing Information', 'Please fill in all required fields.');
+                    return;
+                }
+
+                // Phone number validation (10 digits)
+                if (!/^\d{10}$/.test(phone)) {
+                    showMessageBox('Invalid Phone Number', 'Please enter a 10-digit phone number.');
+                    return;
+                }
+
+                // Address validation (at least 2 words)
+                if (address.split(/\s+/).filter(word => word !== '').length < 2) {
+                    showMessageBox('Invalid Address', 'Please enter at least 2 words for the address.');
+                    return;
+                }
+
+                // Collect all form data
+                const profileData = {
+                    name: name,
+                    age: parseInt(age),
+                    height: parseFloat(height),
+                    heightUnit: document.getElementById('heightUnit').value,
+                    weight: parseFloat(weight),
+                    education: education,
+                    occupation: occupation,
+                    career: career,
+                    gender: gender.value,
+                    phone: phone,
+                    address: address,
+                    photos: uploadedPhotos // Store base64 photo data
+                };
+
+                // Store data temporarily in sessionStorage before payment
+                sessionStorage.setItem('tempProfileData', JSON.stringify(profileData));
+
+                // Hide the form and show the preview/payment section
+                profileUploadForm.style.display = 'none';
+                profilePreviewAndPaymentSection.style.display = 'block';
+                currentSectionTitle.textContent = 'Confirm Your Profile';
+                currentSectionSubtitle.textContent = 'Review your details before proceeding to payment.';
+
+                // Populate preview section
+                let detailsHtml = `<h3>Personal Details</h3>`;
+                detailsHtml += `<p><strong>Name:</strong> ${profileData.name}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Age:</strong> ${profileData.age}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Height:</strong> ${profileData.height} ${profileData.heightUnit}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Weight:</strong> ${profileData.weight} kg</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Education:</strong> ${profileData.education}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Occupation:</strong> ${profileData.occupation}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Career:</strong> ${profileData.career}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Gender:</strong> ${profileData.gender.charAt(0).toUpperCase() + profileData.gender.slice(1)}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Phone:</strong> ${profileData.phone}</p>`; // Fixed: Used profileData
+                detailsHtml += `<p><strong>Address:</strong> ${profileData.address}</p>`; // Fixed: Used profileData
+                profileDetailsDiv.innerHTML = detailsHtml;
+
+                // Update photo preview for the confirmation section
+                currentPhotoIndex = 0; // Reset index for preview section
+                updatePhotoPreview(previewCurrentPhoto, previewNoPhotoMessage, previewPrevPhoto, previewNextPhoto, previewPhotoCount, uploadedPhotos, currentPhotoIndex);
+            });
+
+            // --- Photo Navigation for Preview Section ---
+            previewPrevPhoto.addEventListener('click', function() {
+                currentPhotoIndex = (currentPhotoIndex - 1 + uploadedPhotos.length) % uploadedPhotos.length;
+                updatePhotoPreview(previewCurrentPhoto, previewNoPhotoMessage, previewPrevPhoto, previewNextPhoto, previewPhotoCount, uploadedPhotos, currentPhotoIndex);
+            });
+
+            previewNextPhoto.addEventListener('click', function() {
+                currentPhotoIndex = (currentPhotoIndex + 1) % uploadedPhotos.length;
+                updatePhotoPreview(previewCurrentPhoto, previewNoPhotoMessage, previewPrevPhoto, previewNextPhoto, previewPhotoCount, uploadedPhotos, currentPhotoIndex);
+            });
+
+            // --- Payment Button Click ---
+            payButton.addEventListener('click', function() {
+                // Redirect to the payment page
+                window.location.href = 'payement.html';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Matrimony - Verify Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the transaction verification page */
+        
+        .verification-section {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .verification-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+        
+        .verification-section p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+        
+        .verification-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 15px;
+        }
+        /* Hide default file input */
+        
+        .form-group input[type="file"] {
+            display: none;
+        }
+        /* Style for the custom file upload button */
+        
+        .custom-file-upload {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .custom-file-upload:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+        }
+        
+        .uploaded-image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            object-fit: contain;
+        }
+        
+        .verification-status-message {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 25px;
+            /* Reserve space */
+        }
+        
+        .verification-status-message.success {
+            color: #4CAF50;
+            /* Green */
+        }
+        
+        .verification-status-message.error {
+            color: #f44336;
+            /* Red */
+        }
+        
+        .tick-animation-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            min-height: 100px;
+            /* Reserve space */
+        }
+        
+        .tick-animation {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            /* Green background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+        
+        .tick-animation svg {
+            fill: white;
+            width: 50px;
+            height: 50px;
+            transform: scale(0);
+            animation: drawTick 0.5s ease-out 0.3s forwards;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes drawTick {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        /* Loading animation for redirection */
+        
+        .redirect-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .redirect-loader.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .redirect-loader .heart-animation {
+            width: 70px;
+            height: 70px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .redirect-loader p {
+            margin-top: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 20px;
+        }
+        /* Styles for extracted entities display */
+        
+        .extracted-entities {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            text-align: left;
+        }
+        
+        .extracted-entities h4 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .extracted-entities p {
+            margin-bottom: 5px;
+            font-size: 15px;
+            color: #333;
+        }
+        
+        .extracted-entities p strong {
+            color: var(--dark-gray);
+        }
+        
+        .loading-text-recognition {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .loading-spinner {
+            border: 4px solid rgba(255, 107, 53, 0.3);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        /* Message box styles */
+        
+        .message-box-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .message-box-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .message-box {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .message-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .message-box button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        .message-box button:hover {
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="heart-animation"></div>
+            <p>Verifying payment...</p>
+        </div>
+    </div>
+
+    <!-- Redirect Loader (for post-verification) -->
+    <div id="redirectLoader" class="redirect-loader">
+        <div class="heart-animation"></div>
+        <p>Payment verified! Redirecting...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="logo-text">Vivaha</span>Bond</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for Transaction Verification -->
+    <main class="main-content">
+        <div class="hero-container">
+            <div class="action-box fade-in">
+                <h2>Verify Your Payment</h2>
+                <p>Upload your payment screenshot for automatic verification.</p>
+
+                <div class="verification-section">
+                    <p><strong>Note:</strong> This process uses advanced text recognition to find the required details in your image.</p>
+
+                    <form id="verificationForm" class="verification-form">
+                        <div class="form-group">
+                            <label for="screenshotUpload">Upload Payment Screenshot:</label>
+                            <input type="file" id="screenshotUpload" accept="image/*" required>
+                            <label for="screenshotUpload" class="custom-file-upload">
+                                <i class="fas fa-upload"></i> Choose File
+                            </label>
+                            <img id="screenshotPreview" class="uploaded-image-preview" src="" alt="Screenshot Preview">
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-upload pulse-hover" id="verifyButton" disabled>Analyze Screenshot</button>
+                        </div>
+                    </form>
+
+                    <div id="loadingRecognition" class="loading-text-recognition" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p>Analyzing image for text...</p>
+                    </div>
+
+                    <div id="extractedEntities" class="extracted-entities" style="display: none;">
+                        <h4>Extracted Details:</h4>
+                        <p><strong>UPI ID:</strong> <span id="displayUpiId">N/A</span></p>
+                        <p><strong>Name:</strong> <span id="displayName">N/A</span></p>
+                        <p><strong>Bank Name:</strong> <span id="displayBankName">N/A</span></p>
+                        <p><strong>Transaction ID:</strong> <span id="displayTransactionId">N/A</span></p>
+                    </div>
+
+                    <div id="verificationStatus" class="verification-status-message"></div>
+                    <div id="tickAnimationContainer" class="tick-animation-container" style="display: none;">
+                        <div class="tick-animation">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="terms-text" style="margin-top: 30px;">By clicking, you agree to our <a href="terms.html" class="terms-link">Terms</a> and <a href="privacy.html" class="terms-link">Privacy Policy</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="logo-text">Vivaha</span>Bond</h3>
+                    <p>Connecting hearts since 2023</p>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul class="social-links">
+                        <li><a href="mailto:contact@communitymatrimony.com" class="social-link"><i class="fas fa-envelope"></i> contact@communitymatrimony.com</a></li>
+                        <li><a href="https://instagram.com" class="social-link"><i class="fab fa-instagram"></i> @community_matrimony</a></li>
+                        <li><a href="https://facebook.com" class="social-link"><i class="fab fa-facebook"></i> Community Matrimony</a></li>
+                        <li><a href="https://twitter.com" class="social-link"><i class="fab fa-twitter"></i> @comm_matrimony</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Community Matrimony. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Add a global error handler for debugging window.onerror = function(message, source, lineno, colno, error) { console.error("Uncaught error:", { message, source, lineno, colno, error }); if (typeof window.showMessageBox === 'function') { window.showMessageBox('Application
+        Error', 'An unexpected error occurred. Please check the console for details.'); } return true; // Prevent default error handling }; // Function to show a custom message box (replaces alert()) window.showMessageBox = function(title, message, callback
+        = null) { const overlay = document.createElement('div'); overlay.classList.add('message-box-overlay'); const messageBox = document.createElement('div'); messageBox.classList.add('message-box'); const h3 = document.createElement('h3'); h3.textContent
+        = title; messageBox.appendChild(h3); const p = document.createElement('p'); p.textContent = message; messageBox.appendChild(p); const closeButton = document.createElement('button'); closeButton.textContent = 'OK'; closeButton.addEventListener('click',
+        () => { overlay.classList.remove('show'); setTimeout(() => { document.body.removeChild(overlay); if (callback) { callback(); } }, 300); // Allow fade-out animation }); messageBox.appendChild(closeButton); overlay.appendChild(messageBox); document.body.appendChild(overlay);
+        // Trigger animation setTimeout(() => { overlay.classList.add('show'); }, 10); }; // Import Firebase modules import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"; import { getAuth, signInAnonymously, signInWithCustomToken
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"; import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"; // Global Firebase variables (initialized once DOM is ready)
+        let firebaseApp = null; let db = null; let auth = null; let userId = null; let appId = null; document.addEventListener('DOMContentLoaded', async function() { // Initialize Firebase appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}'); const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null; if (Object.keys(firebaseConfig).length
+        > 0) { firebaseApp = initializeApp(firebaseConfig); db = getFirestore(firebaseApp); auth = getAuth(firebaseApp); try { if (initialAuthToken) { await signInWithCustomToken(auth, initialAuthToken); } else { await signInAnonymously(auth); } userId
+        = auth.currentUser?.uid || crypto.randomUUID(); console.log("Firebase initialized and user signed in:", userId); } catch (error) { console.error("Firebase authentication error:", error); window.showMessageBox('Authentication Error', 'Failed to
+        sign in to Firebase. Please try again later.'); } } else { console.warn("Firebase config not found. Database operations will be skipped."); window.showMessageBox('Database Warning', 'Firebase configuration is missing. Profile data will not be
+        saved permanently.'); } // Get DOM elements const verificationForm = document.getElementById('verificationForm'); const screenshotUpload = document.getElementById('screenshotUpload'); const screenshotPreview = document.getElementById('screenshotPreview');
+        const verifyButton = document.getElementById('verifyButton'); const verificationStatus = document.getElementById('verificationStatus'); const tickAnimationContainer = document.getElementById('tickAnimationContainer'); const redirectLoader = document.getElementById('redirectLoader');
+        const loadingRecognition = document.getElementById('loadingRecognition'); const extractedEntitiesDiv = document.getElementById('extractedEntities'); const displayUpiId = document.getElementById('displayUpiId'); const displayName = document.getElementById('displayName');
+        const displayBankName = document.getElementById('displayBankName'); const displayTransactionId = document.getElementById('displayTransactionId'); let uploadedImageFile = null; // Function to convert file to Base64 const toBase64 = (file) => new
+        Promise((resolve, reject) => { const reader = new FileReader(); reader.readAsDataURL(file); reader.onload = () => resolve(reader.result.split(',')[1]); reader.onerror = (err) => reject(err); }); // Parses the extracted text to find the required
+        entities using regular expressions const parseExtractedText = (text) => { const cleanedText = text.replace(/\s+/g, ' ').trim(); // Regex for each entity (case-insensitive) const upiIdRegex = /thulasishettigar18@okicici/i; const nameRegex = /Thulasi
+        Shettigar/i; const bankNameRegex = /bank of baroda/i; // This regex finds 12 to 16 character long alphanumeric strings const transactionIdRegex = /\b[A-Z0-9]{12,16}\b/gi; const upiIdMatch = cleanedText.match(upiIdRegex); const nameMatch = cleanedText.match(nameRegex);
+        const bankNameMatch = cleanedText.match(bankNameRegex); const transactionIdMatches = cleanedText.match(transactionIdRegex) || []; // Find the longest alphanumeric string among the matches const primaryTransactionId = transactionIdMatches.reduce((longest,
+        current) => current.length > longest.length ? current : longest, ""); return { upiId: upiIdMatch ? upiIdMatch[0] : null, name: nameMatch ? nameMatch[0] : null, bankName: bankNameMatch ? bankNameMatch[0] : null, transactionId: primaryTransactionId
+        || (transactionIdMatches.length > 0 ? transactionIdMatches[0] : null) }; }; // Main function to handle the text recognition process const handleRecognizeText = async () => { if (!uploadedImageFile) { window.showMessageBox('No Image', 'Please upload
+        an image first.'); return; } // Reset UI elements verificationStatus.textContent = ''; verificationStatus.classList.remove('success', 'error'); tickAnimationContainer.style.display = 'none'; extractedEntitiesDiv.style.display = 'none'; displayUpiId.textContent
+        = 'N/A'; displayName.textContent = 'N/A'; displayBankName.textContent = 'N/A'; displayTransactionId.textContent = 'N/A'; loadingRecognition.style.display = 'flex'; verifyButton.disabled = true; try { const base64ImageData = await toBase64(uploadedImageFile);
+        const prompt = "Extract all text from this image. Be as accurate as possible, preserving original spacing and line breaks."; // Prepare the payload for the Gemini API const payload = { contents: [{ parts: [ { text: prompt }, { inlineData: { mimeType:
+        uploadedImageFile.type, data: base64ImageData } } ] }] }; const apiKey = ""; // API key will be injected by the environment const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+        console.log("Attempting to fetch from Gemini API..."); const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!response.ok) { const errorData = await response.json();
+        console.error("API response error:", errorData); throw new Error(`API request failed: ${response.status} - ${errorData.error.message || 'Unknown error'}`); } const result = await response.json(); console.log("Gemini API response:", result); //
+        Process the API response if (result.candidates && result.candidates.length > 0 && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts.length > 0) { const extractedText = result.candidates[0].content.parts[0].text;
+        console.log("Raw Extracted Text:", extractedText); const foundEntities = parseExtractedText(extractedText); console.log("Found Entities:", foundEntities); // Display extracted entities displayUpiId.textContent = foundEntities.upiId || 'Not Found';
+        displayName.textContent = foundEntities.name || 'Not Found'; displayBankName.textContent = foundEntities.bankName || 'Not Found'; displayTransactionId.textContent = foundEntities.transactionId || 'Not Found'; extractedEntitiesDiv.style.display
+        = 'block'; // Perform verification based on extracted entities let isValid = true; let errorMessage = ''; const expectedUpiId = 'thulasishettigar18@okicici'; const expectedName = 'Thulasi Shettigar'; const expectedBankName = 'Bank of Baroda';
+        const transactionIdRegex = /^[a-zA-Z0-9]{12,16}$/; if (!foundEntities.upiId || foundEntities.upiId.toLowerCase() !== expectedUpiId.toLowerCase()) { isValid = false; errorMessage += 'Incorrect UPI ID. '; } // Name is optional, so only check if
+        it was found AND it doesn't match if (foundEntities.name && foundEntities.name.toLowerCase() !== expectedName.toLowerCase()) { isValid = false; errorMessage += 'Incorrect Name. '; } if (!foundEntities.bankName || foundEntities.bankName.toLowerCase()
+        !== expectedBankName.toLowerCase()) { isValid = false; errorMessage += 'Incorrect Bank Name. '; } if (!foundEntities.transactionId || !transactionIdRegex.test(foundEntities.transactionId)) { isValid = false; errorMessage += 'Invalid Transaction
+        ID format or not found. '; } if (isValid) { verificationStatus.textContent = 'Payment verified successfully!'; verificationStatus.classList.add('success'); tickAnimationContainer.style.display = 'flex'; // Retrieve profile data from sessionStorage
+        const tempProfileDataString = sessionStorage.getItem('tempProfileData'); if (tempProfileDataString) { const profileData = JSON.parse(tempProfileDataString); // Add verified transaction details to profile data profileData.transaction = { upiId:
+        foundEntities.upiId, name: foundEntities.name, bankName: foundEntities.bankName, transactionId: foundEntities.transactionId, verificationDate: new Date().toISOString() }; // Store data in Firestore if available if (db && userId) { try { const
+        profilesCollectionRef = collection(db, `artifacts/${appId}/users/${userId}/profiles`); await addDoc(profilesCollectionRef, profileData); console.log("Profile data saved to Firestore!"); sessionStorage.removeItem('tempProfileData'); window.showMessageBox('Success!',
+        'Your profile has been uploaded and payment verified. Redirecting to homepage.', () => { redirectLoader.classList.add('show'); setTimeout(() => { window.location.href = 'index.html'; }, 1500); }); } catch (e) { console.error("Error adding document
+        to Firestore: ", e); window.showMessageBox('Database Error', 'Failed to save profile data. Please try again or contact support.'); verificationStatus.textContent = 'Verification successful, but failed to save profile.'; verificationStatus.classList.add('error');
+        } } else { window.showMessageBox('Database Not Ready', 'Firebase configuration is missing or not initialized. Profile data cannot be saved permanently.', () => { redirectLoader.classList.add('show'); setTimeout(() => { window.location.href = 'index.html';
+        }, 1500); }); } } else { window.showMessageBox('Error', 'No profile data found. Please go back to the upload page.', () => { window.location.href = 'upload.html'; }); } } else { verificationStatus.textContent = `Verification failed: ${errorMessage.trim()}`;
+        verificationStatus.classList.add('error'); tickAnimationContainer.style.display = 'none'; } } else { throw new Error('No text found in the image or the API response was empty.'); } } catch (err) { console.error('Error recognizing text:', err);
+        verificationStatus.textContent = `Error: ${err.message || 'An unexpected error occurred. Please try again.'}`; verificationStatus.classList.add('error'); tickAnimationContainer.style.display = 'none'; } finally { loadingRecognition.style.display
+        = 'none'; verifyButton.disabled = false; } }; // Add ripple effect styles dynamically if not already present if (!document.querySelector('style[data-ripple-effect]')) { const style = document.createElement('style'); style.setAttribute('data-ripple-effect',
+        ''); style.textContent = ` .ripple-effect { position: absolute; border-radius: 50%; background-color: rgba(255, 255, 255, 0.7); transform: scale(0); animation: ripple 0.6s linear; pointer-events: none; } @keyframes ripple { to { transform: scale(2.5);
+        opacity: 0; } } `; document.head.appendChild(style); } // Add click effect to buttons const buttons = document.querySelectorAll('.btn'); buttons.forEach(button => { button.addEventListener('click', function(e) { // Check if a ripple effect is
+        already active to prevent multiple if (this.querySelector('.ripple-effect')) { return; } const ripple = document.createElement('span'); ripple.classList.add('ripple-effect'); const rect = this.getBoundingClientRect(); const size = Math.max(rect.width,
+        rect.height); ripple.style.width = ripple.style.height = `${size}px`; ripple.style.left = `${e.clientX - rect.left - size/2}px`; ripple.style.top = `${e.clientY - rect.top - size/2}px`; this.appendChild(ripple); // Remove ripple after animation
+        setTimeout(() => { ripple.remove(); }, 600); }); }); // Loading screen functionality window.addEventListener('load', function() { const loader = document.querySelector('.loader-wrapper'); if (loader) { loader.classList.add('fade-out'); setTimeout(()
+        => { loader.style.display = 'none'; }, 500); } }); // Screenshot preview logic

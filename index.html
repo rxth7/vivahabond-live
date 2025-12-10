@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Matrimony - Find Your Perfect Match</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+    /* Base Styles */
+    
+     :root {
+        --primary-color: #FF6B35;
+        --primary-dark: #E05A2C;
+        --white: #FFFFFF;
+        --light-gray: #F5F5F5;
+        --dark-gray: #333333;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        background-color: var(--white);
+        color: var(--dark-gray);
+        line-height: 1.6;
+    }
+    
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    /* Header Styles */
+    
+    .main-header {
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 20px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .logo h1 {
+        font-size: 28px;
+        font-weight: 700;
+    }
+    
+    .logo-text {
+        color: var(--white);
+    }
+    /* Main Content Styles */
+    
+    .main-content {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--white);
+        background-image: url('../images/bg-pattern.png');
+        background-size: cover;
+        background-position: center;
+        padding: 40px 0;
+    }
+    
+    .hero-container {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .action-box {
+        background-color: var(--white);
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin: 0 auto;
+        border-top: 5px solid var(--primary-color);
+    }
+    
+    .action-box h2 {
+        color: var(--primary-color);
+        margin-bottom: 15px;
+        font-size: 32px;
+    }
+    
+    .action-box p {
+        color: var(--dark-gray);
+        margin-bottom: 30px;
+        font-size: 18px;
+    }
+    /* Button Styles */
+    
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        margin: 10px;
+        transition: var(--transition);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    
+    .btn-upload {
+        background-color: var(--primary-color);
+        color: var(--white);
+    }
+    
+    .btn-view {
+        background-color: var(--white);
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+    
+    .button-group {
+        margin: 30px 0;
+    }
+    
+    .terms-text {
+        font-size: 14px;
+        color: #666;
+        margin-top: 20px;
+    }
+    
+    .terms-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .terms-link:hover {
+        text-decoration: underline;
+    }
+    /* Footer Styles */
+    
+    .main-footer {
+        background-color: var(--primary-color);
+        color: var(--white);
+        padding: 40px 0 20px;
+    }
+    
+    .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 30px;
+    }
+    
+    .footer-brand h3 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    .footer-brand p {
+        font-size: 14px;
+        opacity: 0.8;
+    }
+    
+    .footer-contact h4 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    
+    .social-links {
+        list-style: none;
+    }
+    
+    .social-links li {
+        margin-bottom: 10px;
+    }
+    
+    .social-link {
+        color: var(--white);
+        text-decoration: none;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .social-link:hover {
+        opacity: 0.8;
+    }
+    
+    .social-link i {
+        font-size: 18px;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 14px;
+    }
+    /* Loader Styles */
+    
+    .loader-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    
+    .loader {
+        text-align: center;
+    }
+    
+    .loader p {
+        margin-top: 20px;
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+    /* Responsive Styles */
+    
+    @media (max-width: 768px) {
+        .footer-content {
+            flex-direction: column;
+            gap: 30px;
+        }
+        .action-box {
+            padding: 30px 20px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .btn {
+            width: 100%;
+            margin: 5px 0;
+        }
+    }
+    /* Heart Animation for Loader */
+    
+    .heart-animation {
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        position: relative;
+        transform: rotate(45deg);
+        margin: 0 auto;
+        animation: heartbeat 1.5s infinite;
+    }
+    
+    .heart-animation:before,
+    .heart-animation:after {
+        content: '';
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        position: absolute;
+    }
+    
+    .heart-animation:before {
+        top: -25px;
+        left: 0;
+    }
+    
+    .heart-animation:after {
+        top: 0;
+        left: -25px;
+    }
+    
+    @keyframes heartbeat {
+        0% {
+            transform: rotate(45deg) scale(1);
+        }
+        25% {
+            transform: rotate(45deg) scale(1.1);
+        }
+        50% {
+            transform: rotate(45deg) scale(1);
+        }
+        75% {
+            transform: rotate(45deg) scale(1.1);
+        }
+        100% {
+            transform: rotate(45deg) scale(1);
+        }
+    }
+    /* Fade In Animation */
+    
+    .fade-in {
+        animation: fadeIn 1s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    /* Pulse Hover Effect */
+    
+    .pulse-hover:hover {
+        animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+    /* Button Hover Effects */
+    
+    .btn-upload:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+    }
+    
+    .btn-view:hover {
+        background-color: var(--primary-color);
+        color: var(--white);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+    }
+    /* Link Hover Effects */
+    
+    .terms-link:hover {
+        color: var(--primary-dark);
+    }
+</style>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="heart-animation"></div>
+            <p>Finding your perfect match...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="logo-text">Vivaha</span>Bond</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="hero-container">
+            <div class="action-box fade-in">
+                <h2>Find Your Life Partner</h2>
+                <p>Within our trusted community</p>
+
+                <div class="button-group">
+                    <a href="upload.html" class="btn btn-upload pulse-hover">Upload Profile</a>
+                    <a href="view.html" class="btn btn-view pulse-hover">View Profiles</a>
+                </div>
+
+                <p class="terms-text">By clicking, you agree to our <a href="terms.html" class="terms-link">Terms</a> and <a href="privacy.html" class="terms-link">Privacy Policy</a></p>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Main JavaScript functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any interactive elements here
+
+            // Example: Add click effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+
+                    ripple.style.width = ripple.style.height = `${size}px`;
+                    ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                    ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+
+                    this.appendChild(ripple);
+
+                    // Remove ripple after animation
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add any other interactive elements as needed
+        });
+
+        // Add ripple effect styles dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+    .ripple-effect {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.7);
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes ripple {
+        to {
+            transform: scale(2.5);
+            opacity: 0;
+        }
+    }
+`;
+        document.head.appendChild(style);
+        // Loading screen functionality
+        window.addEventListener('load', function() {
+            const loader = document.querySelector('.loader-wrapper');
+
+            // Add fade-out class to loader
+            loader.classList.add('fade-out');
+
+            // Remove loader after animation completes
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><span class="logo-text">Vivaha</span>Bond</h3>
+                    <p>Connecting hearts since 2023</p>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul class="social-links">
+                        <li><a href="mailto:contact@communitymatrimony.com" class="social-link"><i class="fas fa-envelope"></i> contact@communitymatrimony.com</a></li>
+                        <li><a href="https://instagram.com" class="social-link"><i class="fab fa-instagram"></i> @community_matrimony</a></li>
+                        <li><a href="https://facebook.com" class="social-link"><i class="fab fa-facebook"></i> Community Matrimony</a></li>
+                        <li><a href="https://twitter.com" class="social-link"><i class="fab fa-twitter"></i> @comm_matrimony</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Community Matrimony. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

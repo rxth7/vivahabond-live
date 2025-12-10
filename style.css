@@ -1,0 +1,1199 @@
+/* Base Styles */
+
+ :root {
+    --primary-color: #FF6B35;
+    --primary-dark: #E05A2C;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --dark-gray: #333333;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* Header Styles */
+
+.main-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo-text {
+    color: var(--white);
+}
+
+
+/* Main Content Styles */
+
+.main-content {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    background-image: url('../images/bg-pattern.png');
+    background-size: cover;
+    background-position: center;
+    padding: 40px 0;
+}
+
+.hero-container {
+    text-align: center;
+    width: 100%;
+}
+
+.action-box {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    border-top: 5px solid var(--primary-color);
+}
+
+.action-box h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+
+.action-box p {
+    color: var(--dark-gray);
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+
+/* Button Styles */
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 10px;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-upload {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-view {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.button-group {
+    margin: 30px 0;
+}
+
+.terms-text {
+    font-size: 14px;
+    color: #666;
+    margin-top: 20px;
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer Styles */
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-brand h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.footer-contact h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    list-style: none;
+}
+
+.social-links li {
+    margin-bottom: 10px;
+}
+
+.social-link {
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-link:hover {
+    opacity: 0.8;
+}
+
+.social-link i {
+    font-size: 18px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+}
+
+
+/* Loader Styles */
+
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader p {
+    margin-top: 20px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .action-box {
+        padding: 30px 20px;
+    }
+    .button-group {
+        display: flex;
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+
+/* Heart Animation for Loader */
+
+.heart-animation {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    position: relative;
+    transform: rotate(45deg);
+    margin: 0 auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-animation:before,
+.heart-animation:after {
+    content: '';
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-animation:before {
+    top: -25px;
+    left: 0;
+}
+
+.heart-animation:after {
+    top: 0;
+    left: -25px;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: rotate(45deg) scale(1);
+    }
+    25% {
+        transform: rotate(45deg) scale(1.1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1);
+    }
+    75% {
+        transform: rotate(45deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+
+/* Fade In Animation */
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Pulse Hover Effect */
+
+.pulse-hover:hover {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* Button Hover Effects */
+
+.btn-upload:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+}
+
+.btn-view:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+}
+
+
+/* Link Hover Effects */
+
+.terms-link:hover {
+    color: var(--primary-dark);
+}
+
+
+/*upload.css */
+
+
+/* Base Styles */
+
+:root {
+    --primary-color: #FF6B35;
+    --primary-dark: #E05A2C;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --dark-gray: #333333;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* Header Styles */
+
+.main-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo-text {
+    color: var(--white);
+}
+
+
+/* Main Content Styles */
+
+.main-content {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    /* background-image: url('../images/bg-pattern.png'); */
+    /* Removed as image path is relative */
+    background-size: cover;
+    background-position: center;
+    padding: 40px 0;
+}
+
+.hero-container {
+    text-align: center;
+    width: 100%;
+}
+
+.action-box {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    border-top: 5px solid var(--primary-color);
+}
+
+.action-box h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+
+.action-box p {
+    color: var(--dark-gray);
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+
+/* Button Styles */
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 10px;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    position: relative;
+    /* For ripple effect */
+    overflow: hidden;
+    /* For ripple effect */
+}
+
+.btn-upload {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-view {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.button-group {
+    margin: 30px 0;
+}
+
+.terms-text {
+    font-size: 14px;
+    color: #666;
+    margin-top: 20px;
+}
+
+.terms-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer Styles */
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-brand h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.footer-contact h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    list-style: none;
+}
+
+.social-links li {
+    margin-bottom: 10px;
+}
+
+.social-link {
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-link:hover {
+    opacity: 0.8;
+}
+
+.social-link i {
+    font-size: 18px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+}
+
+
+/* Loader Styles */
+
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader p {
+    margin-top: 20px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .action-box {
+        padding: 30px 20px;
+    }
+    .button-group {
+        display: flex;
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+
+/* Heart Animation for Loader */
+
+.heart-animation {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    position: relative;
+    transform: rotate(45deg);
+    margin: 0 auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-animation:before,
+.heart-animation:after {
+    content: '';
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-animation:before {
+    top: -25px;
+    left: 0;
+}
+
+.heart-animation:after {
+    top: 0;
+    left: -25px;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: rotate(45deg) scale(1);
+    }
+    25% {
+        transform: rotate(45deg) scale(1.1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1);
+    }
+    75% {
+        transform: rotate(45deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+
+/* Fade In Animation */
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Pulse Hover Effect */
+
+.pulse-hover:hover {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* Button Hover Effects */
+
+.btn-upload:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+}
+
+.btn-view:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+}
+
+
+/* Link Hover Effects */
+
+.terms-link:hover {
+    color: var(--primary-dark);
+}
+
+
+/* Ripple Effect for Buttons */
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+
+/* Form Specific Styles for Upload Page */
+
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Increased gap for better spacing */
+    text-align: left;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 0;
+    /* Reset margin-bottom as gap handles spacing */
+}
+
+.form-group label {
+    display: block;
+    /* Ensure label takes full width and new line */
+    margin-bottom: 8px;
+    /* Added more space below label */
+    font-weight: 600;
+    color: var(--dark-gray);
+    font-size: 15px;
+    /* Slightly adjusted font size */
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="tel"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    /* Increased padding for better touch targets */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    /* Slightly more rounded corners */
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus,
+.form-group input[type="date"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+    /* Added subtle focus shadow */
+    outline: none;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    /* Allow wrapping on smaller screens */
+    gap: 25px;
+    /* Increased gap for radio buttons */
+    margin-top: 5px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 0;
+    /* Reset margin for inline radio labels */
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 8px;
+    accent-color: var(--primary-color);
+    transform: scale(1.1);
+    /* Slightly larger radio buttons */
+}
+
+
+/* Height input specific alignment */
+
+.form-group>div[style*="display: flex"] {
+    /* Targeting the flex container for height */
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group>div[style*="display: flex"] input {
+    flex-grow: 1;
+    /* Allow input to take available space */
+}
+
+.form-group>div[style*="display: flex"] select {
+    flex-shrink: 0;
+    /* Prevent select from shrinking too much */
+    width: auto;
+    /* Ensure select maintains its natural width */
+}
+
+
+/* Photo Upload Section */
+
+.photo-upload-section {
+    margin-top: 25px;
+    border: 1px dashed #ccc;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    background-color: var(--light-gray);
+}
+
+.photo-upload-section label {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.photo-upload-section input[type="file"] {
+    display: none;
+    /* Hide default file input */
+}
+
+.photo-preview-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    /* Adjust as needed */
+    height: 250px;
+    /* Fixed height for preview */
+    margin: 20px auto;
+    border: 1px solid #eee;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Hide overflowing images */
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.photo-preview-container img {
+    max-width: 100%;
+    max-height: 100%;
+    display: none;
+    /* Hidden by default, shown by JS */
+    object-fit: contain;
+    /* Ensure image fits without cropping */
+    transition: opacity 0.5s ease;
+}
+
+.photo-preview-container img.active {
+    display: block;
+    opacity: 1;
+}
+
+.photo-nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+.photo-nav-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.photo-nav-button.left {
+    left: 10px;
+}
+
+.photo-nav-button.right {
+    right: 10px;
+}
+
+.photo-count {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+
+/* Payment Page Specific Styles */
+
+.payment-options {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.payment-options select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.qr-code-section {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.qr-code-image {
+    width: 200px;
+    height: 200px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+}
+
+.timer-display {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 20px;
+}
+
+
+/* Transaction Verification Page Styles */
+
+.verification-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.verification-form .form-group {
+    margin-bottom: 10px;
+}
+
+.verification-status {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.verification-status.success {
+    color: green;
+}
+
+.verification-status.error {
+    color: red;
+}
+
+.tick-animation {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    /* Green background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    animation: scaleIn 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+.tick-animation svg {
+    fill: white;
+    width: 50px;
+    height: 50px;
+    transform: scale(0);
+    animation: drawTick 0.5s ease-out 0.3s forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes drawTick {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+
+/* View Profile Page Styles */
+
+.profile-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 30px 0;
+}
+
+.profile-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    text-align: left;
+    border-top: 4px solid var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.profile-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.profile-card p {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #555;
+}
+
+.profile-card p strong {
+    color: var(--dark-gray);
+}
+
+.profile-card .profile-photo-thumbnail {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--primary-color);
+}
+
+.profile-card .no-photo-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #888;
+    margin-bottom: 15px;
+    border: 3px solid #ccc;
+}
+
+
+/* Message Box for Alerts (instead of alert()) */
+
+.message-box-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.message-box-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message-box {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    text-align: center;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.message-box-overlay.show .message-box {
+    transform: translateY(0);
+}
+
+.message-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.message-box p {
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.message-box button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.message-box button:hover {
+    background-color: var(--primary-dark);
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Matrimony - Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the payment page */
+        
+        .payment-options {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .payment-options label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 15px;
+        }
+        
+        .payment-options select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .payment-options select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+            outline: none;
+        }
+        
+        .qr-code-section {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .qr-code-image {
+            width: 250px;
+            /* Increased size for better visibility */
+            height: 250px;
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            object-fit: contain;
+            animation: pulse-qr 2s infinite;
+            /* Added animation */
+        }
+        
+        @keyframes pulse-qr {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .timer-display {
+            font-size: 24px;
+            /* Larger font size */
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 20px;
+            animation: fade-in-out 2s infinite alternate;
+            /* Added animation */
+        }
+        
+        @keyframes fade-in-out {
+            0% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        .payment-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-download,
+        .btn-next-page {
+            width: 100%;
+            text-align: center;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .btn-download {
+            background-color: #007bff;
+            /* Blue for download */
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-next-page {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .btn-next-page:hover:not(:disabled) {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-next-page:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .payment-guidance {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            text-align: left;
+        }
+        
+        .payment-guidance strong {
+            color: var(--dark-gray);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="heart-animation"></div>
+            <p>Initiating payment process...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="logo-text">Vivaha</span>Bond</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for Payment Page -->
+    <main class="main-content">
+        <div class="hero-container">
+            <div class="action-box fade-in">
+                <h2>Complete Your Payment</h2>
+                <p>Choose your payment app and scan the QR code.</p>
+
+                <div class="payment-options">
+                    <label for="paymentApp">Choose Payment App:</label>
+                    <select id="paymentApp">
+                        <option value="">-- Select --</option>
+                        <option value="googlepay">Google Pay</option>
+                        <option value="phonepe">PhonePe</option>
+                        <option value="paytm">Paytm</option>
+                        <option value="bhim">BHIM UPI</option>
+                        <option value="other">Other UPI App</option>
+                    </select>
+                </div>
+
+                <div class="qr-code-section">
+                    <!-- Placeholder for QR Code / Animated Image -->
+                    <img id="qrCodeImage" src="qr-code.jpg" alt="Payment QR Code" class="qr-code-image">
+                    <button id="downloadQrBtn" class="btn btn-download pulse-hover">Download QR Code</button>
+                    <p class="timer-display">Time remaining: <span id="timer">02:00</span></p>
+                </div>
+
+                <div class="payment-buttons">
+                    <button id="nextPageBtn" class="btn btn-next-page pulse-hover" disabled>Next Page</button>
+                </div>
+
+                <div class="payment-guidance">
+                    <p><strong>Important:</strong></p>
+                    <ul>
+                        <li>Scan the QR code using your chosen payment app.</li>
+                        <li>Ensure the payment of ₹99 is successful.</li>
+                        <li>You will need the transaction details (Name, UPI ID, Bank Name, Transaction ID) from your payment screenshot on the next page for verification.</li>
+                        <li>The "Next Page" button will be enabled after 10 seconds to allow time for payment.</li>
+                        <li>You have 2 minutes to complete the payment and proceed. If the timer runs out, you will be redirected to the upload page.</li>
+                    </ul>
+                </div>
+
+                <p class="terms-text" style="margin-top: 30px;">By clicking, you agree to our <a href="terms.html" class="terms-link">Terms</a> and <a href="privacy.html" class="terms-link">Privacy Policy</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand"></div>
+                <h3><span class="logo-text">Vivaha</span>Bond</h3>
+                <p>Connecting hearts since 2023</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <ul class="social-links">
+                    <li><a href="mailto:contact@communitymatrimony.com" class="social-link"><i class="fas fa-envelope"></i> contact@communitymatrimony.com</a></li>
+                    <li><a href="https://instagram.com" class="social-link"><i class="fab fa-instagram"></i> @community_matrimony</a></li>
+                    <li><a href="https://facebook.com" class="social-link"><i class="fab fa-facebook"></i> Community Matrimony</a></li>
+                    <li><a href="https://twitter.com" class="social-link"><i class="fab fa-twitter"></i> @comm_matrimony</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 Community Matrimony. All rights reserved.</p>
+        </div>
+        </div>
+        <script>
+            // Download QR button functionality (real download)
+            document.addEventListener('DOMContentLoaded', function() {
+                const downloadQrBtn = document.getElementById('downloadQrBtn');
+                const qrCodeImage = document.getElementById('qrCodeImage');
+                if (downloadQrBtn && qrCodeImage) {
+                    downloadQrBtn.addEventListener('click', function() {
+                        // Create a temporary link and trigger download
+                        const link = document.createElement('a');
+                        link.href = qrCodeImage.src;
+                        link.download = 'payment_qr_code.png';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    });
+                }
+            });
+        </script>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const timerDisplay = document.getElementById('timer');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            const downloadQrBtn = document.getElementById('downloadQrBtn');
+            const qrCodeImage = document.getElementById('qrCodeImage');
+
+            let timeLeft = 120; // 2 minutes in seconds
+            let timerInterval;
+
+            // Function to update the timer display
+            function updateTimer() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showMessageBox('Time Expired', 'You did not proceed within 2 minutes. Please try uploading your profile again.', () => {
+                        window.location.href = 'upload.html'; // Redirect to upload page
+                    });
+                } else {
+                    timeLeft--;
+                }
+            }
+
+            // Start the timer when the page loads
+            timerInterval = setInterval(updateTimer, 1000);
+
+            // Enable "Next Page" button after 10 seconds
+            setTimeout(() => {
+                nextPageBtn.disabled = false;
+            }, 10000); // 10 seconds
+
+            // Download QR button functionality (simulated)
+            downloadQrBtn.addEventListener('click', function() {
+                showMessageBox('Download Initiated', 'The QR code image download has been simulated.');
+                // In a real application, you would trigger a file download here.
+                // For example, if qrCodeImage.src was a blob URL or a downloadable image:
+                // const link = document.createElement('a');
+                // link.href = qrCodeImage.src;
+                // link.download = 'payment_qr_code.png';
+                // document.body.appendChild(link);
+                // link.click();
+                // document.body.removeChild(link);
+            });
+
+            // Next Page button functionality
+            nextPageBtn.addEventListener('click', function() {
+                clearInterval(timerInterval); // Stop the timer
+                window.location.href = 'transaction_verification.html'; // Redirect to transaction verification page
+            });
+        });
+    </script>
+</body>
+
+</html>
